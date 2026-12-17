@@ -26,7 +26,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('seconds-IA') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=seconds-IA -Dsonar.projectName=seconds-IA'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar -Dsonar.projectKey=seconds-IA -Dsonar.projectName=seconds-IA'
                 }
             }
         }
@@ -48,8 +48,10 @@ pipeline {
                         @echo off
                         echo %DOCKER_TOKEN%|docker login -u %DOCKER_USER% --password-stdin
                         if errorlevel 1 exit /b 1
+
                         docker push %IMAGE%
                         if errorlevel 1 exit /b 1
+
                         docker logout
                     '''
                 }
@@ -62,7 +64,7 @@ pipeline {
             echo 'Pipeline completed successfully!'
         }
         failure {
-            echo 'Pipeline failed!'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
