@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK17'
-        maven 'Maven3'
-    }
+    jdk 'jdk25'
+    maven 'Maven3'
+}
 
     environment {
         IMAGE = 'thahaifteqar/seconds-ia:latest'
