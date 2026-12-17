@@ -23,6 +23,14 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('seconds-IA') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=seconds-IA -Dsonar.projectName=seconds-IA'
+                }
+            }
+        }
+
         stage('Docker Build') {
             steps {
                 bat 'docker build -t %IMAGE% .'
@@ -40,10 +48,8 @@ pipeline {
                         @echo off
                         echo %DOCKER_TOKEN%|docker login -u %DOCKER_USER% --password-stdin
                         if errorlevel 1 exit /b 1
-
                         docker push %IMAGE%
                         if errorlevel 1 exit /b 1
-
                         docker logout
                     '''
                 }
@@ -53,10 +59,10 @@ pipeline {
 
     post {
         success {
-            echo 'Docker image pushed successfully!'
+            echo 'Pipeline completed successfully!'
         }
         failure {
-            echo 'Pipeline failed. Check Console Output.'
+            echo 'Pipeline failed!'
         }
     }
 }
