@@ -3,7 +3,7 @@ pipeline {
 
     tools {
     jdk 'jdk25'
-    maven 'Maven3'
+    maven 'maven3'
 }
 
     environment {
